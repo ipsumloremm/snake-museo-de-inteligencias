@@ -1,0 +1,59 @@
+/* ---------------- Tutorial ---------------- */
+.coach {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+  width: min(100%, 720px);
+  margin: 0 auto 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--amber);
+  border-radius: 12px;
+  background: #0b1c15;
+}
+.coach[hidden] { display: none; }
+.coach-arrow {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: var(--amber);
+  color: #06100c;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+.coach-title { margin: 0; font-family: var(--display); font-size: 1.05rem; color: var(--white); }
+.coach-hint { margin: 0; grid-column: 2; font-size: 0.85rem; color: var(--ink-soft); }
+.coach-skip { grid-column: 3; grid-row: 1; min-height: 32px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; }
+.coach-count { grid-column: 3; grid-row: 2; justify-self: end; font-family: var(--mono); font-size: 0.7rem; color: var(--ink-soft); }
+.coach-steps { grid-column: 1 / -1; display: flex; gap: 4px; margin-top: 4px; }
+.coach-steps i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); }
+.coach-steps i.is-done { background: var(--amber); }
+.coach-steps i.is-now { background: #fff; }
+
+body.tutorial-mode .room-marquee,
+body.tutorial-mode .hud-strip,
+body.tutorial-mode .next-bar,
+body.tutorial-mode .mobile-ticket,
+body.tutorial-mode .side-panel,
+body.tutorial-mode #btnRestart { display: none !important; }
+body.tutorial-mode .stage { grid-template-columns: 1fr; }
+
+.dpad-btn.is-hint { background: var(--amber); color: #06100c; animation: hintPulse 900ms ease-in-out infinite alternate; }
+@keyframes hintPulse { from { transform: scale(1); } to { transform: scale(1.12); } }
+
+@media (max-height: 620px) {
+  .coach { padding: 5px 8px; margin-bottom: 4px; }
+  .coach-arrow { width: 34px; height: 34px; font-size: 1.2rem; }
+  .coach-steps { display: none; }
+}
+
+.tutorial-recap { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; padding: 0; list-style: none; text-align: center; }
+.tutorial-recap li { padding: 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 0.85rem; }
+.tutorial-recap b { display: block; font-size: 1.3rem; color: var(--amber); }
+
+/* ---------------- Ficha plegable ---------------- */
+.briefing-more { margin: 10px 0; }
+.briefing-more summary { cursor: pointer; color: var(--amber); font-size: 0.85rem; padding: 6px 0; }

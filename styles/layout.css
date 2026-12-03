@@ -1,0 +1,96 @@
+/* ---------------- Aplicación ---------------- */
+
+.app {
+  position: relative;
+  z-index: 3;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  flex: 0 0 auto;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 8px clamp(14px, 2.6vw, 32px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(3, 10, 7, 0.55);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(242, 181, 68, 0.6);
+  border-radius: 50%;
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 22px rgba(242, 181, 68, 0.08);
+}
+
+.brand-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; text-align: left; }
+.brand-text strong { font-family: var(--display); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.02em; }
+.brand-text small { font-family: var(--mono); font-size: 0.5rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+
+.topbar-actions { display: flex; align-items: center; gap: 6px; }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.015);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+
+.icon-btn:hover { border-color: rgba(242, 181, 68, 0.45); color: var(--amber); background: rgba(242, 181, 68, 0.05); }
+.icon-glyph { font-size: 0.72rem; }
+
+/* ---------------- Escenario ---------------- */
+
+.stage {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1330px;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 16px clamp(14px, 2.6vw, 32px) 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  gap: clamp(16px, 2.2vw, 28px);
+  align-items: start;
+}
+
+.play-area {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
