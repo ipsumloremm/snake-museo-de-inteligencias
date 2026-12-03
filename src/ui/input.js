@@ -72,15 +72,6 @@
           return;
         }
 
-        var roomEl = target.closest('[data-room]');
-        if (roomEl && !roomEl.disabled) {
-          e.preventDefault();
-          window.MuseoAudio.ensure();
-          window.MuseoAudio.click();
-          self.game.startRoom(Number(roomEl.getAttribute('data-room')));
-          return;
-        }
-
       });
 
       this.els.brandHome.addEventListener('click', function () {

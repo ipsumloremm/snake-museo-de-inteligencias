@@ -120,25 +120,19 @@
     /* ---------------- Menú / plano ---------------- */
 
     renderMap: function (info) {
-      var self = this;
-      var touchDevice = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
       this.els.museumMap.innerHTML = this.game.defs.map(function (def, i) {
         var done = info.stamps.indexOf(i) !== -1;
         var locked = i > info.unlocked;
         var isBoss = i === 5;
         var status = done ? 'Sellada' : locked ? 'Bloqueada' : 'Abierta';
         var cls = 'map-room' + (isBoss ? ' is-boss' : '') + (done ? ' is-done' : '') + (locked ? ' is-locked' : ' is-open');
-        var tag = touchDevice ? 'div' : 'button';
-        var attributes = touchDevice
-          ? ' role="group" aria-label="Sala ' + (i + 1) + ': ' + status + ' · ' + def.title + '"'
-          : ' type="button" data-room="' + i + '" ' + (locked ? 'disabled aria-disabled="true"' : '') + ' aria-label="' + (locked ? 'Sala bloqueada: ' : 'Entrar en ') + def.title + '"';
-        return '<' + tag + ' class="' + cls + '"' + attributes + '>' +
+        return '<div class="' + cls + '" role="group" aria-label="Sala ' + (i + 1) + ': ' + status + ' · ' + def.title + '">' +
           '<span class="mr-icon" aria-hidden="true">' + (locked ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="10" width="12" height="9" rx="1.5"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>' : MAP_ICONS[i]) + '</span>' +
           '<span class="mr-no">SALA ' + (i + 1) + '</span>' +
           '<span class="mr-name">' + def.navTitle + '</span>' +
           '<span class="mr-desc">' + ROOM_DESCS[i] + '</span>' +
           '<span class="mr-status">' + status + '</span>' +
-          '</' + tag + '>';
+          '</div>';
       }).join('');
     }
   });
