@@ -13,7 +13,7 @@
 @media (max-width: 980px) {
   .menu-shell { grid-template-columns: 1fr; max-width: 780px; gap: 34px; padding-top: 48px; }
   .menu-hero { max-width: none; }
-  .menu-map-card { width: 100%; }
+  .menu-map-card { display: none; }
   .screen--menu { padding: 0 20px; }
   .menu-footer { display: none; }
   .stage { grid-template-columns: 1fr; justify-items: center; padding-bottom: 8px; }
