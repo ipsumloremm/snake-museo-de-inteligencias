@@ -349,7 +349,9 @@
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.018);
   touch-action: none;
+  -webkit-user-select: none;
   user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .dpad-btn {
@@ -359,6 +361,9 @@
   color: var(--ink-soft);
   font-size: 0.9rem;
   touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
   transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
 }

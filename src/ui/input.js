@@ -9,13 +9,61 @@
 
     bindEvents: function () {
       var self = this;
+      var activePointer = null;
+      var draggedClick = null;
 
-      document.addEventListener('pointerdown', function () {
+      // Un arrastre sobre un botón (por ejemplo, al intentar seleccionar su
+      // texto) no debe convertirse en un clic que avance una pantalla o sala.
+      document.addEventListener('pointerdown', function (e) {
         self.game.userGesture();
-      }, { passive: true });
+        activePointer = {
+          id: e.pointerId,
+          x: e.clientX,
+          y: e.clientY,
+          target: e.target,
+          moved: false
+        };
+        draggedClick = null;
+      }, { passive: true, capture: true });
+
+      document.addEventListener('pointermove', function (e) {
+        if (!activePointer || activePointer.id !== e.pointerId) return;
+        if (Math.max(Math.abs(e.clientX - activePointer.x), Math.abs(e.clientY - activePointer.y)) > 12) {
+          activePointer.moved = true;
+        }
+      }, { passive: true, capture: true });
+
+      document.addEventListener('pointerup', function (e) {
+        if (!activePointer || activePointer.id !== e.pointerId) return;
+        if (activePointer.moved) draggedClick = { target: activePointer.target, time: Date.now() };
+        activePointer = null;
+      }, true);
+
+      document.addEventListener('pointercancel', function () {
+        activePointer = null;
+        draggedClick = null;
+      }, true);
 
       document.addEventListener('click', function (e) {
-        var actionEl = e.target.closest('[data-action]');
+        if (!draggedClick || e.detail === 0) return;
+        var gesture = draggedClick;
+        draggedClick = null;
+        if (Date.now() - gesture.time > 800) return;
+
+        var target = e.target && e.target.nodeType === 1 ? e.target : e.target.parentElement;
+        var actionEl = target && target.closest('button, [data-action], [data-room]');
+        var startTarget = gesture.target;
+        if (!actionEl || !startTarget || startTarget.nodeType !== 1) return;
+        if (startTarget !== actionEl && !actionEl.contains(startTarget) && !startTarget.contains(actionEl)) return;
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }, true);
+
+      document.addEventListener('click', function (e) {
+        var target = e.target && e.target.nodeType === 1 ? e.target : e.target.parentElement;
+        if (!target) return;
+        var actionEl = target.closest('[data-action]');
         if (actionEl) {
           e.preventDefault();
           window.MuseoAudio.ensure();
@@ -24,7 +72,7 @@
           return;
         }
 
-        var roomEl = e.target.closest('[data-room]');
+        var roomEl = target.closest('[data-room]');
         if (roomEl && !roomEl.disabled) {
           e.preventDefault();
           window.MuseoAudio.ensure();
@@ -87,12 +135,36 @@
         }
       });
 
-      // Cruceta: responde al tocar, sin esperar a levantar el dedo.
-      document.getElementById('touchControls').addEventListener('pointerdown', function (e) {
+      // La cruceta solo gira al completar un toque limpio, no al empezar un arrastre.
+      var touchControls = document.getElementById('touchControls');
+      var pressedDirection = null;
+      touchControls.addEventListener('pointerdown', function (e) {
         var dirEl = e.target.closest('[data-dir]');
         if (!dirEl) return;
         e.preventDefault();
-        self.game.handleDirection(dirEl.getAttribute('data-dir'));
+        pressedDirection = {
+          id: e.pointerId,
+          element: dirEl,
+          direction: dirEl.getAttribute('data-dir'),
+          x: e.clientX,
+          y: e.clientY
+        };
+      });
+      touchControls.addEventListener('pointerup', function (e) {
+        if (!pressedDirection || pressedDirection.id !== e.pointerId) return;
+        var press = pressedDirection;
+        pressedDirection = null;
+        var moved = Math.max(Math.abs(e.clientX - press.x), Math.abs(e.clientY - press.y));
+        var releaseTarget = document.elementFromPoint(e.clientX, e.clientY);
+        var releaseDir = releaseTarget && releaseTarget.closest('[data-dir]');
+        if (moved <= 12 && releaseDir === press.element) self.game.handleDirection(press.direction);
+      });
+      touchControls.addEventListener('pointercancel', function () { pressedDirection = null; });
+      document.addEventListener('pointerup', function (e) {
+        if (pressedDirection && pressedDirection.id === e.pointerId) pressedDirection = null;
+      });
+      document.addEventListener('pointercancel', function (e) {
+        if (pressedDirection && pressedDirection.id === e.pointerId) pressedDirection = null;
       });
       // Teclado sobre la cruceta (Enter / Espacio).
       document.getElementById('touchControls').addEventListener('click', function (e) {
@@ -115,7 +187,8 @@
         if (!start || start.id !== e.pointerId) return;
         var dx = e.clientX - start.x;
         var dy = e.clientY - start.y;
-        if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+        // Exige un deslizamiento claro para que un toque accidental no gire la serpiente.
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 32) return;
         if (Math.abs(dx) > Math.abs(dy)) self.game.handleDirection(dx > 0 ? 'right' : 'left');
         else self.game.handleDirection(dy > 0 ? 'down' : 'up');
         // El mismo gesto permite encadenar un segundo giro.
